@@ -1097,3 +1097,16 @@ function handleEnter(event) {
 function closeSecretWindow() {
     document.getElementById('secret-window').style.display = 'none';
 }
+document.addEventListener('click', function(e) {
+    if(e.target.closest('.room-hotspot')) {
+        setTimeout(() => {
+            const roomWin = document.getElementById('room-background').closest('.window');
+            if(!roomWin) return;
+            roomWin.querySelectorAll('.window').forEach(subWin => {
+                if(subWin !== roomWin && subWin.style.display !== 'none') {
+                    document.body.appendChild(subWin);
+                }
+            });
+        }, 10);
+    }
+});
