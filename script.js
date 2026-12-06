@@ -1097,3 +1097,9 @@ function handleEnter(event) {
 function closeSecretWindow() {
     document.getElementById('secret-window').style.display = 'none';
 }
+window.addEventListener('DOMContentLoaded', () => {
+    const innerWindows = document.querySelectorAll('#room-background .window');
+    innerWindows.forEach(win => {
+        document.body.appendChild(win);
+    });
+});
