@@ -436,7 +436,7 @@ body {
     box-sizing: border-box !important;
 }
 @media (max-width: 756px) {
-    body > .window:not(.fullscreen) {
+    body  .window:not(.fullscreen) {
         position: fixed !important;
         top: 50% !important;
         left: 50% !important;
