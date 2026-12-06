@@ -1,0 +1,459 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: "MS Sans Serif", Arial, sans-serif;
+    user-select: none;
+}
+
+.desktop {
+    flex: 1;
+    background-color: #008080;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.desktop-icon {
+    position: fixed !important;
+    z-index: 1 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px;
+    border: 1px dotted transparent;
+    margin: 0 !important;
+}
+
+.desktop-icon:hover {
+    border-color: #ffffff;
+    background-color: rgba(0,0,128,0.4);
+    z-index: 1;
+}
+
+.icon-pic {
+    font-size: 32px;
+    z-index: 1;
+    width: 64px;
+    height: 64px;
+}
+
+.icon-label {
+    color: white;
+    font-size: 11px;
+    margin-top: 4px;
+    text-shadow: 1px 1px 1px black;
+    z-index: 1;
+}
+
+.main-window {
+    width: 440px;
+    max-width: 95vw;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.4);
+    animation: popIn 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    z-index: 10;
+}
+
+@keyframes popIn {
+    from {transform: scale(0.85); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.cat-container {
+    text-align: center;
+    padding: 10px 0;
+    background: #dfdfdf;
+    border: 2px inset #fff;
+    margin-bottom: 12px;
+}
+
+#cat-image {
+    max-width: 180px;
+    max-height: 180px;
+    display: block;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#cat-image:hover {
+    transform: scale(1.05);
+}
+
+.fallback-cat {
+    display: none;
+    font-family: monospace;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 25px 0;
+    color: #111;
+}
+
+.rj45-tail {
+    color: #000080;
+    font-size: 18px;
+    display: inline-block;
+    animation: tailWiggle 1.5s infinite ease-in-out;
+}
+
+@keyframes tailWiggle {
+    0%, 100% {transform: rotate(0deg);}
+    50% {transform: rotate(8deg);}
+}
+
+.connection-status {
+    font-size: 12px;
+    color: #333;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: #00ff00;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 5px #00ff00;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {opacity: 1;}
+    50% {opacity: 0.2;}
+}
+
+.message-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #000;
+}
+
+.action-buttons button {
+    flex: 1;
+    padding: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #000080;
+    transition: width 0.1s linear;
+}
+
+.taskbar {
+    height: 32px !important;
+    background: #c0c0c0;
+    border-top: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    gap: 6px;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    z-index: 9999 !important;
+}
+
+.start-button {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.taskbar-divider {
+    width: 2px;
+    height: 20px;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #fff;
+}
+
+.taskbar-item {
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 2px inset #fff;
+    background: #dfdfdf;
+    font-weight: bold;
+}
+
+.tray {
+    margin-left: auto;
+    border: 2px inset #fff;
+    padding: 2px 8px;
+    font-size: 11px;
+    background: #c0c0c0;
+}
+
+.window.fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    top: 0 !important;
+    left: 0 !important;
+    position: fixed !important;
+    margin: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    z-index: 9999 !important;
+    transform: none !important;
+    border-radius: 0 !important;
+}
+
+.minimized-window-btn {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 2px 6px;
+    background: #c0c0c0;
+    font-family: 'MS Sans Serif', Tahoma, sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+}
+
+.minimized-window-btn:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+.virus-icon {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+}
+
+.virus-poput {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+}
+
+.purrr-window {
+    top: 30%;
+    left: 45%;
+    width: 250px;
+}
+
+.purrr-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.purrr-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.purrr-avatar {
+    font-size: 32px;
+}
+
+.purrr-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.purrr-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.purrr-buttons button {
+    min-width: 60px;
+}
+
+#broken-cat {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    left: 40px;
+    width: 460px;
+    max-width: 90vw;
+    z-index: 100;
+    pointer-events: none;
+}
+
+#error-window {
+    top: 40%;
+    left: 50%;
+    width: 260px;
+    display: none;
+    position: fixed;
+    z-index: 9999;
+}
+
+.error-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+.error-icon {
+    font-size: 26px;
+}
+
+.error-body p {
+    margin: 0;
+    font-size: 12px;
+}
+
+#press-f-window {
+    display: none;
+    position: fixed;
+    top: 41%;
+    left: 69%;
+    width: 100px;
+    background: #ffffcc;
+    border: 1px solid #d4d0c8;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    padding: 8px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 12px;
+    z-index: 10000;
+}
+
+#bsod-screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0000aa;
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    z-index: 999999;
+    user-select: none;
+    cursor: default;
+}
+
+.bsod-content {
+    max-width: 700px;
+    margin: 40px auto;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.bsod-badge {
+    background: #aaaaaa;
+    color: #0000aa;
+    display: inline-block;
+    padding: 2px 8px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.bsod-list {
+    list-style-type: '* ';
+    margin: 20px 0;
+    padding-left: 20px;
+}
+
+.bsod-blink {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 40px;
+    animation: bsodBlink 1s infinite;
+}
+
+@keyframes bsodBlink {
+    0%, 49% {opacity: 1;}
+    50%, 100% {opacity: 0;}
+}
+#games-window {
+    position: absolute;
+    top: 50px;
+    left: 100px;
+    width: 450px;
+    font-family: 'Tahoma', sans-serif;
+    z-index: 100;
+}
+.room-hotspot {
+    position: absolute;
+    cursor: pointer;
+    border: 2px dashed transparent;
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+.room-hotspot:hover {
+    border: 2px dashed #00ff00;
+    background-color: rgba(0, 255,0,0.15);
+}
+.window {
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+    box-sizing: border-box !important;
+}
+.window[style*="display: block"],
+.window[style*="display: flex"] {
+    display: flex !important;
+    flex-direction: column !important;
+}
+.window .window-body {
+    overflow-y: auto !important;
+    max-height: calc(90vh - 40px) !important;
+    box-sizing: border-box !important;
+}
+.window canvas,
+.window img,
+.window video,
+.window ul {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+@media (max-width: 756px) {
+    body > .window:not(.fullscreen) {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 92vw !important;
+        max-width: 92vw !important;
+        box-sizing: border-box;
+        margin: 0 !important;
+        overflow-y: auto !important;
+    }
+    .window canvas {
+        height: auto !important;
+        max-width: 100%;
+    }
+}
+.icon-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
