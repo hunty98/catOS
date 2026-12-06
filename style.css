@@ -436,24 +436,36 @@ body {
     box-sizing: border-box !important;
 }
 @media (max-width: 756px) {
-    body  .window:not(.fullscreen) {
+    body > .window:not(.fullscreen) {
         position: fixed !important;
         top: 50% !important;
-        left: 4vw !important;
-        right: 4vw !important;
-        transform: translateY(-50%, -50%) !important;
-        width: auto !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 92vw !important;
         max-width: 92vw !important;
         box-sizing: border-box;
         margin: 0 !important;
         overflow-y: auto !important;
+    }
+    #room-background .window {
+        position: fixed !important;
+        top: 50% !important;
+        left: 4vw !important;
+        right: 4vw !important;
+        width: auto !important;
+        max-width: 92vw !important;
+        transform: translateY(-50%) !important;
+        margin: 0 !important;
         z-index: 9999 !important;
     }
-    .window-body {
-        max-height: 65vh !important;
+    #room-background .window .window-body {
+        max-height: 60vh !important;
         overflow-y: auto !important;
-        overflow-x: hidden !important;
         word-wrap: break-word !important;
+    }
+    .window canvas {
+        height: auto !important;
+        max-width: 100%;
     }
 }
 .icon-pic img {
