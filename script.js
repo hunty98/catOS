@@ -1105,6 +1105,7 @@ document.addEventListener('click', function(e) {
             roomWin.querySelectorAll('.window').forEach(subWin => {
                 if(subWin !== roomWin && subWin.style.display !== 'none') {
                     document.body.appendChild(subWin);
+                    subWin.style.zIndex = '99999';
                 }
             });
         }, 10);
