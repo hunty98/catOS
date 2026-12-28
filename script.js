@@ -1062,7 +1062,7 @@ function openAntiWindow() {
 function closeAntiWindow() {
     document.getElementById('antistress-window').style.display = 'none';
 }
-const CORRECT_PASSWORD = "1602";
+const CORRECT_PASSWORD = "1006";
 function openPasswordWindow() {
     const passWin = document.getElementById('pass-window');
     passWin.style.display = 'block';
